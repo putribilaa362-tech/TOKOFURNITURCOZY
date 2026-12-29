@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurniturCozy — Online Shop Furnitur Rumah Cozy</title>
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --bg-card: #ffffff;
+      --bg-warm: #f1e8dc;
+      --primary: #7c5238;
+      --primary-dark: #5b3a26;
+      --accent: #b87c4c;
+      --sage: #6b7d65;
+      --text-main: #2f251e;
+      --text-muted: #6c5d53;
+      --border: #e4d8c8;
+      --shadow: 0 10px 30px rgba(60, 38, 22, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    nav ul a:hover {
+      color: var(--primary);
+    }
+
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .cart-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .cart-count {
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 20px 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--bg-warm);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.15;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-dark);
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: 1.5px solid var(--primary);
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-warm);
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, #eadccf 0%, #d8c3ad 100%);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .hero-caption {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    /* Highlights */
+    .features {
+      max-width: 1180px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--bg-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--primary-dark);
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(60, 38, 22, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-thumb {
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 20px;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .product-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .add-btn {
+      background: var(--bg-warm);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Owner / About Section */
+    .owner-section {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .owner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .owner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .owner-card h3 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .info-value {
+      color: var(--text-main);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-form h3 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fffdfb;
+      color: var(--text-main);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Cart Drawer */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 20, 12, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 200;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      background: var(--bg-cream);
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-header h3 {
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.94rem;
+      color: var(--primary-dark);
+    }
+
+    .cart-item-info span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--bg-warm);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .wa-btn {
+      width: 100%;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .wa-btn:hover {
+      opacity: 0.92;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      margin-top: 40px;
+      font-size: 0.95rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #f3ece3;
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #f0caa3;
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
+      }
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .features {
+        grid-template-columns: 1fr;
+      }
+      .owner-grid {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#beranda" class="logo">Furnitur<span>Cozy</span></a>
+      <nav>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#koleksi">Koleksi</a></li>
+          <li><a href="#tentang">Profil Pemilik</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+      <button class="cart-btn" id="openCartBtn">
+        Keranjang <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="beranda">
+    <div>
+      <div class="hero-badge">Koleksi Rumah Hangat & Estetik • Tanah Grogot</div>
+      <h1>Ciptakan Ruang Rumah yang Hangat, Nyaman, dan Cozy.</h1>
+      <p>
+        FurniturCozy menghadirkan pilihan sofa minimalis, meja kayu natural, lampu hangat, dan dekorasi rumah yang bikin setiap sudut hunian terasa makin betah.
+      </p>
+      <div class="hero-actions">
+        <a href="#koleksi" class="btn-primary">Lihat Koleksi</a>
+        <a href="#tentang" class="btn-outline">Profil Usaha</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi Ruang Tamu Cozy">
+        <rect x="275" y="65" width="4" height="125" fill="#5b3a26"/>
+        <path d="M252 65 L302 65 L292 38 L262 38 Z" fill="#f7e3c6" stroke="#7c5238" stroke-width="2"/>
+        <ellipse cx="277" cy="192" rx="18" ry="5" fill="#7c5238"/>
+        <rect x="95" y="28" width="110" height="72" rx="6" fill="#fffaf3" stroke="#7c5238" stroke-width="4"/>
+        <circle cx="132" cy="58" r="14" fill="#d9a066"/>
+        <path d="M105 90 L142 62 L166 80 L182 68 L195 90 Z" fill="#6b7d65" opacity="0.85"/>
+        <rect x="52" y="132" width="196" height="58" rx="14" fill="#c7956d"/>
+        <rect x="64" y="110" width="172" height="36" rx="12" fill="#b87c4c"/>
+        <rect x="42" y="138" width="24" height="52" rx="10" fill="#a86d42"/>
+        <rect x="234" y="138" width="24" height="52" rx="10" fill="#a86d42"/>
+        <rect x="78" y="122" width="38" height="32" rx="8" fill="#f7efe4"/>
+        <rect x="184" y="122" width="38" height="32" rx="8" fill="#6b7d65"/>
+        <rect x="108" y="198" width="90" height="10" rx="4" fill="#5b3a26"/>
+        <rect x="120" y="208" width="6" height="16" fill="#5b3a26"/>
+        <rect x="180" y="208" width="6" height="16" fill="#5b3a26"/>
+        <rect x="28" y="168" width="26" height="24" rx="4" fill="#b87c4c"/>
+        <ellipse cx="41" cy="154" rx="10" ry="18" fill="#6b7d65"/>
+        <ellipse cx="30" cy="158" rx="8" ry="14" transform="rotate(-25 30 158)" fill="#81967a"/>
+        <ellipse cx="52" cy="158" rx="8" ry="14" transform="rotate(25 52 158)" fill="#81967a"/>
+      </svg>
+      <div class="hero-caption">Inspirasi Sudut Ruang Tamu Hangat — Edisi Kayu Natural</div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">🌿</div>
+      <div>
+        <h3>Material Hangat & Awet</h3>
+        <p>Dipilih dari kayu bernuansa natural dan kain lembut yang nyaman dipakai harian.</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛋️</div>
+      <div>
+        <h3>Desain Minimalis Cozy</h3>
+        <p>Warna earthy yang mudah dipadukan dengan berbagai konsep interior rumah.</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <div>
+        <h3>Pesan Mudah via WhatsApp</h3>
+        <p>Pilih furnitur di keranjang, lalu kirim pesanan langsung ke WhatsApp admin.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="section" id="koleksi">
+    <div class="section-header">
+      <h2>Koleksi Furnitur Pilihan</h2>
+      <p>Temukan furnitur favorit untuk ruang tamu, kamar tidur, maupun sudut kerja yang lebih nyaman.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="sofa">Sofa & Kursi</button>
+      <button class="filter-btn" data-filter="meja">Meja & Rak</button>
+      <button class="filter-btn" data-filter="dekorasi">Lampu & Dekorasi</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- Owner Profile & Contact -->
+  <section class="owner-section" id="tentang">
+    <div class="section">
+      <div class="section-header">
+        <h2>Profil Pemilik & Kontak</h2>
+        <p>Informasi resmi pengelola website online shop FurniturCozy.</p>
+      </div>
+
+      <div class="owner-grid">
+        <div class="owner-card">
+          <h3>Data Pemilik / Mahasiswa</h3>
+          <ul class="info-list">
+            <li>
+              <span class="info-label">Nama</span>
+              <span class="info-value">Nabila Putri</span>
+            </li>
+            <li>
+              <span class="info-label">NIM</span>
+              <span class="info-value">2511102451020</span>
+            </li>
+            <li>
+              <span class="info-label">Program Studi</span>
+              <span class="info-value">AGRIBISNIS</span>
+            </li>
+            <li>
+              <span class="info-label">Email</span>
+              <span class="info-value"><a href="mailto:putribilaa362@gmail.com">putribilaa362@gmail.com</a></span>
+            </li>
+            <li>
+              <span class="info-label">No. WhatsApp</span>
+              <span class="info-value"><a href="https://wa.me/6283153452509" target="_blank" rel="noopener">083153452509</a></span>
+            </li>
+            <li>
+              <span class="info-label">Lokasi</span>
+              <span class="info-value">Tanah Grogot</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-form" id="kontak">
+          <h3>Kirim Pesan Cepat via WhatsApp</h3>
+          <form id="quickContactForm">
+            <div class="form-group">
+              <label for="senderName">Nama Anda</label>
+              <input type="text" id="senderName" placeholder="Masukkan nama lengkap" required />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Pesan / Pertanyaan</label>
+              <textarea id="senderMessage" rows="3" placeholder="Halo, saya ingin bertanya tentang stok furnitur cozy..." required></textarea>
+            </div>
+            <button type="submit" class="wa-btn">Kirim ke WhatsApp (083153452509)</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 <strong>FurniturCozy</strong> — Dikelola oleh Nabila Putri (NIM: 2511102451020, Prodi AGRIBISNIS)</p>
+    <p style="margin-top: 6px;">
+      Tanah Grogot •
+      <a href="mailto:putribilaa362@gmail.com">putribilaa362@gmail.com</a> •
+      <a href="https://wa.me/6283153452509" target="_blank" rel="noopener">WA: 083153452509</a>
+    </p>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="modal-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h3>Keranjang Belanja</h3>
+        <button class="close-btn" id="closeCartBtn" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cartTotal">Rp 0</span>
+        </div>
+        <button class="wa-btn" id="checkoutWaBtn">Checkout via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Sofa Minimalis Linen Hangat",
+        category: "sofa",
+        tag: "Terlaris",
+        price: 2850000,
+        bg: "#f3e6d8",
+        icon: "🛋️",
+        desc: "Sofa 2 dudukan berbahan kain linen lembut warna krem hangat, pas untuk ruang tamu minimalis."
+      },
+      {
+        id: 2,
+        name: "Kursi Santai Rotan Cozy",
+        category: "sofa",
+        tag: "Favorit",
+        price: 1150000,
+        bg: "#e9efe6",
+        icon: "🪑",
+        desc: "Kursi aksen beraksen rotan alami dengan bantal empuk untuk sudut baca yang tenang."
+      },
+      {
+        id: 3,
+        name: "Meja Kopi Kayu Jati Muda",
+        category: "meja",
+        tag: "Natural",
+        price: 980000,
+        bg: "#efe4d5",
+        icon: "☕",
+        desc: "Meja tamu bundar bernuansa kayu natural dengan finishing matte halus dan tahan gores."
+      },
+      {
+        id: 4,
+        name: "Rak Buku Estetik 4 Tingkat",
+        category: "meja",
+        tag: "Hemat Ruang",
+        price: 760000,
+        bg: "#f5ece3",
+        icon: "📚",
+        desc: "Rak serbaguna untuk buku, tanaman hias kecil, dan koleksi dekorasi kamar Anda."
+      },
+      {
+        id: 5,
+        name: "Lampu Lantai Warm Glow",
+        category: "dekorasi",
+        tag: "Suasana",
+        price: 420000,
+        bg: "#f9eedc",
+        icon: "💡",
+        desc: "Lampu berdiri dengan cahaya kuning hangat yang menciptakan nuansa rileks di malam hari."
+      },
+      {
+        id: 6,
+        name: "Cermin Berdiri Bingkai Kayu",
+        category: "dekorasi",
+        tag: "Baru",
+        price: 640000,
+        bg: "#ebe5de",
+        icon: "🪞",
+        desc: "Cermin full body berbingkai kayu ramping untuk memberi kesan ruangan lebih luas dan cerah."
+      }
+    ];
+
+    let cart = [];
+
+    const productsGrid = document.getElementById("productsGrid");
+    const cartCount = document.getElementById("cartCount");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const toast = document.getElementById("toast");
+
+    function formatRupiah(num) {
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function renderProducts(filter = "all") {
+      const list = filter === "all" ? products : products.filter(p => p.category === filter);
+      productsGrid.innerHTML = list.map(p => `
+        <article class="product-card">
+          <div class="product-thumb" style="background: ${p.bg};">
+            <span class="product-tag">${p.tag}</span>
+            <div style="font-size: 4rem; line-height: 1;">${p.icon}</div>
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-desc">${p.desc}</p>
+            <div class="product-footer">
+              <span class="product-price">${formatRupiah(p.price)}</span>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`${product.name} ditambahkan ke keranjang`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      cartCount.textContent = totalItems;
+      cartTotalEl.textContent = formatRupiah(totalPrice);
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<div class="empty-msg">Keranjang masih kosong.<br>Yuk pilih furnitur cozy favoritmu!</div>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <span>${formatRupiah(item.price)} x ${item.qty}</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => cartOverlay.classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartOverlay.classList.remove("open"));
+    cartOverlay.addEventListener("click", (e) => {
+      if (e.target === cartOverlay) cartOverlay.classList.remove("open");
+    });
+
+    document.getElementById("checkoutWaBtn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        showToast("Tambahkan produk terlebih dahulu");
+        return;
+      }
+      const lines = cart.map(i => `- ${i.name} (${i.qty}x) = ${formatRupiah(i.price * i.qty)}`).join("%0A");
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const message = `Halo FurniturCozy (Nabila Putri), saya ingin memesan:%0A${lines}%0A%0ATotal: *${formatRupiah(total)}*`;
+      window.open(`https://wa.me/6283153452509?text=${message}`, "_blank");
+    });
+
+    document.getElementById("quickContactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const msg = document.getElementById("senderMessage").value.trim();
+      const text = encodeURIComponent(`Halo FurniturCozy (Nabila Putri),
+Saya ${name}.
+
+${msg}`);
+      window.open(`https://wa.me/6283153452509?text=${text}`, "_blank");
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
